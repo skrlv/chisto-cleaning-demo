@@ -72,7 +72,7 @@ test("Pages: полный путь, дата, сумма, статусы и фи
   await page.getByRole("button", { name: "Очистить демо-данные" }).click();
   await page.getByRole("button", { name: "Да, очистить данные" }).click();
   await page.reload();
-  await expect(page.getByText("Первая заявка — начало порядка")).toBeVisible();
+  await expect(page.getByText("Порядок начинается с первой заявки")).toBeVisible();
   expect(sends).toEqual([]);
 });
 
@@ -133,7 +133,7 @@ test("Pages: повреждённое и недоступное хранилищ
   await expect(page.locator('main [role="alert"]')).toContainText("повреждены");
   await page.getByRole("button", { name: "Очистить демо-данные" }).click();
   await page.getByRole("button", { name: "Да, очистить данные" }).click();
-  await expect(page.getByText("Первая заявка — начало порядка")).toBeVisible();
+  await expect(page.getByText("Порядок начинается с первой заявки")).toBeVisible();
   const blocked = await context.newPage();
   await blocked.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("Недоступно", "SecurityError"); } }));
   await open(blocked); await demoContact(blocked);

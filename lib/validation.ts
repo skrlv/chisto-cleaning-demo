@@ -58,7 +58,7 @@ export function validateLead(
   )
     errors.date = "Выберите сегодняшнюю или будущую дату.";
   if (contact.comment.length > 1000)
-    errors.comment = "Комментарий — не более 1 000 символов.";
+    errors.comment = "Сократите комментарий до 1 000 символов.";
   if (!isCleaningOptions(value.options))
     errors.options = "Проверьте параметры расчёта.";
   if (Object.keys(errors).length) return { errors };

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Icon } from "./icons";
 import { calculate, rubles } from "@/lib/calculation";
 import {
   readOrders,
@@ -157,7 +158,7 @@ export default function Cabinet() {
         <p className="eyebrow">ЗА КУЛИСАМИ СЕРВИСА</p>
         <h1>Демонстрация кабинета</h1>
         <p className="cabinet-intro">
-          От первого обращения до чистого дома — вся история заявки в одном
+          Вся история от первого обращения до чистого дома в одном
           месте.
         </p>
       </div>
@@ -230,11 +231,11 @@ export default function Cabinet() {
             >
               <span className="cabinet-metric-label">{item.label}</span>
               <strong className="cabinet-metric-count">
-                {!ready ? "…" : error ? "—" : item.count}
+                {!ready ? "…" : error ? "н/д" : item.count}
               </strong>
               <span className="cabinet-metric-action" aria-hidden="true">
                 {filter === item.value ? "Выбрано" : "Показать"}
-                <span>{filter === item.value ? "✓" : "↗"}</span>
+                <span><Icon name={filter === item.value ? "check" : "ne"} size={15} /></span>
               </span>
             </button>
           ))}
@@ -308,12 +309,12 @@ export default function Cabinet() {
         ) : !error && !visibleOrders.length ? (
           <div className="cabinet-empty panel">
             <span className="cabinet-empty-mark" aria-hidden="true">
-              ↗
+              <Icon name="ne" size={34} />
             </span>
             <h3>
               {orders.length
                 ? "В этом статусе пока нет заявок"
-                : "Первая заявка — начало порядка"}
+                : "Порядок начинается с первой заявки"}
             </h3>
             <p>
               {orders.length
@@ -330,7 +331,7 @@ export default function Cabinet() {
               </button>
             ) : (
               <Link className="button" href="/#calculator">
-                Рассчитать уборку <span aria-hidden="true">↗</span>
+                Рассчитать уборку <Icon name="ne" size={16} />
               </Link>
             )}
           </div>
@@ -409,7 +410,7 @@ export default function Cabinet() {
                         <ul>
                           {calculation.extras.map((extra) => (
                             <li key={extra.label}>
-                              {extra.label} — {rubles(extra.price)}
+                              {extra.label}: {rubles(extra.price)}
                             </li>
                           ))}
                         </ul>
@@ -434,7 +435,7 @@ export default function Cabinet() {
                         </div>
                       </dl>
                       <p className="muted">
-                        Дата — пожелание клиента, а не бронирование.
+                        Клиент указал желаемую дату. Бронирование требует подтверждения.
                       </p>
                       {order.contact.comment && (
                         <div className="cabinet-comment">
@@ -460,7 +461,7 @@ export default function Cabinet() {
       </section>
       <div className="cabinet-back">
         <Link className="button button-secondary" href="/#calculator">
-          ← Вернуться к калькулятору
+          <Icon name="left" size={16} /> Вернуться к калькулятору
         </Link>
       </div>
     </main>

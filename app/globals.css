@@ -718,8 +718,10 @@ h3 em {
   overflow: hidden;
 }
 .stepper button {
+  display: grid;
+  place-items: center;
   min-height: 44px;
-  width: 39px;
+  width: 44px;
   background: transparent;
   border: 0;
   font-size: 20px;
@@ -2531,3 +2533,8 @@ h2 em {
 .demo-form-helper { padding: 14px 17px; margin-bottom: 20px; border: 1px dashed #9ab8ac; border-radius: 10px; background: #f6f9f5; font-size: 13px; }
 .demo-form-helper .text-button { margin-top: 7px; }
 @media (max-width: 480px) { .portfolio-ribbon { font-size: 10px; padding-inline: 16px; } }
+
+.footer-back, .footer-bottom > a { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 768px) {
+  .footer-back, .footer-bottom > a { min-height: 44px; }
+}

@@ -15,6 +15,11 @@ export function Icon({
         <path d="M21 1v4M19 3h4" />
       </>
     ),
+    up: <path d="M12 20V4m-7 7 7-7 7 7" />,
+    plus: <path d="M4 12h16M12 4v16" />,
+    left: <path d="M20 12H4l7-7M4 12l7 7" />,
+    ne: <path d="m5 19 14-14M5 5h14v14" />,
+    minus: <path d="M4 12h16" />,
     arrow: (
       <>
         <path d="M4 12h15M13 5l7 7-7 7" />

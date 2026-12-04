@@ -78,7 +78,7 @@ export default function Calculator({
             </h2>
           </div>
           <p>
-            Пара простых настроек — и стоимость перед вами.
+            Выберите параметры, чтобы увидеть стоимость.
             <br className="desktop-break" /> Без звонков и обязательств.
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function Calculator({
                 </div>
               </div>
               <input
-                aria-label="Площадь квартиры — ползунок"
+                aria-label="Площадь квартиры, ползунок"
                 className="area-range"
                 type="range"
                 min={20}
@@ -186,7 +186,7 @@ export default function Calculator({
                       onClick={() => setWindows(options.windows - 1)}
                       disabled={options.windows === 0}
                     >
-                      −
+                      <Icon name="minus" size={17} />
                     </button>
                     <input
                       id="windows"
@@ -221,7 +221,7 @@ export default function Calculator({
                       onClick={() => setWindows(options.windows + 1)}
                       disabled={options.windows === 20}
                     >
-                      +
+                      <Icon name="plus" size={17} />
                     </button>
                   </div>
                 </div>
@@ -515,7 +515,7 @@ function RequestForm({
                     setError("");
                   }}
                 >
-                  Заполнить демо-пример ↗
+                  Заполнить демо-пример <Icon name="ne" size={16} />
                 </button>
               </div>
             )}

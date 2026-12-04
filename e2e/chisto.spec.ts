@@ -99,7 +99,7 @@ test("desktop: calculation, form validation, no demo network, persisted status, 
   await page.getByRole("button", { name: "Да, очистить данные" }).click();
   await expect(page.locator(".cabinet-order")).toHaveCount(0);
   await page.reload();
-  await expect(page.getByText("Первая заявка — начало порядка")).toBeVisible();
+  await expect(page.getByText("Порядок начинается с первой заявки")).toBeVisible();
   expect(sends).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -183,7 +183,7 @@ test("corrupt storage is visible and recoverable without silent overwrite", asyn
   await expect(page.locator('main [role="alert"]')).toContainText("повреждены");
   await page.getByRole("button", { name: "Очистить демо-данные" }).click();
   await page.getByRole("button", { name: "Да, очистить данные" }).click();
-  await expect(page.getByText("Первая заявка — начало порядка")).toBeVisible();
+  await expect(page.getByText("Порядок начинается с первой заявки")).toBeVisible();
 });
 test("unavailable storage never shows a saved submission", async ({ page }) => {
   await page.addInitScript(() =>

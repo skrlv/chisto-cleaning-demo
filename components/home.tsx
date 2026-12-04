@@ -25,7 +25,7 @@ const questions = [
   ],
   [
     "Обязательно ли находиться дома?",
-    "Можно присутствовать во время уборки или передать доступ согласованным способом. Главное — заранее обсудить, как встретить команду и принять результат. В демо-режиме реальный выезд не оформляется.",
+    "Можно присутствовать во время уборки или передать доступ согласованным способом. Стоит заранее обсудить, как встретить команду и принять результат. В демо-режиме реальный выезд не оформляется.",
   ],
   [
     "Как добавить работы, которых нет в калькуляторе?",
@@ -74,17 +74,17 @@ export default function Home({ mode }: { mode: AppMode }) {
             Рассчитать мою уборку <Icon name="arrow" size={20} />
           </a>
           <p className="hero-caption">
-            Вы выбираете услуги. Стоимость — сразу на экране.
+            Вы выбираете услуги. Сразу видите стоимость.
           </p>
           <div className="clean-route" aria-label="Как начать">
             <span>
               <b>01</b> Площадь
             </span>
-            <i aria-hidden="true">→</i>
+            <i aria-hidden="true"><Icon name="arrow" size={24} /></i>
             <span>
               <b>02</b> Услуги
             </span>
-            <i aria-hidden="true">→</i>
+            <i aria-hidden="true"><Icon name="arrow" size={24} /></i>
             <span>
               <b>03</b> Расчёт
             </span>
@@ -118,7 +118,7 @@ export default function Home({ mode }: { mode: AppMode }) {
           <Icon name="list" />
           <span>
             <strong>Стоимость без загадок</strong>
-            <small>Каждая услуга — в расчёте</small>
+            <small>Все услуги включены в расчёт</small>
           </span>
         </div>
         <div>
@@ -145,7 +145,7 @@ export default function Home({ mode }: { mode: AppMode }) {
           <div>
             <span className="eyebrow">01 / Подберём подходящий формат</span>
             <h2 id="services-title">
-              Каждому дому —<br />
+              Для каждого дома<br />
               <em>своя чистота.</em>
             </h2>
           </div>
@@ -187,8 +187,8 @@ export default function Home({ mode }: { mode: AppMode }) {
           ))}
         </div>
         <p className="section-footnote">
-          Минимальная стоимость основной уборки — {rubles(LIMITS.minimum)}. Окна
-          и техника внутри — отдельно. Все тарифы демонстрационные.
+          Минимальная стоимость основной уборки составляет {rubles(LIMITS.minimum)}. Окна
+          и чистка техники оплачиваются отдельно. Все тарифы демонстрационные.
         </p>
       </section>
       <Calculator options={options} onChange={setOptions} mode={mode} />
@@ -269,7 +269,7 @@ export default function Home({ mode }: { mode: AppMode }) {
                   <summary>
                     {q}
                     <span className="faq-plus" aria-hidden="true">
-                      +
+                      <Icon name="plus" size={20} />
                     </span>
                   </summary>
                   <p>{a}</p>
@@ -279,7 +279,7 @@ export default function Home({ mode }: { mode: AppMode }) {
         </div>
       </section>
       <section className="closing container">
-        <span className="eyebrow">Дом — для жизни</span>
+        <span className="eyebrow">Дом для жизни</span>
         <h2>
           Пусть в планах будет
           <br />

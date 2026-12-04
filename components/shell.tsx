@@ -10,7 +10,7 @@ export function Header({ mode = "demo" }: { mode?: AppMode }) {
     {mode === "demo" && <div className="portfolio-ribbon">Портфолио / Вымышленный сервис · тестовые цены и заявки</div>}
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="wordmark" href="/" aria-label="Чисто — на главную">
+        <Link className="wordmark" href="/" aria-label="Чисто, на главную">
           <Icon size={30} />
           чисто<span className="logo-dot">.</span>
         </Link>
@@ -21,7 +21,7 @@ export function Header({ mode = "demo" }: { mode?: AppMode }) {
         </nav>
         <div className="header-actions">
           {mode === "demo" && (
-            <Link className="cabinet-link" href="/cabinet">
+            <Link className="cabinet-link" href="/cabinet" aria-label="Демо-кабинет">
               <Icon name="list" size={18} />
               <span>Демо-кабинет</span>
             </Link>
@@ -52,7 +52,7 @@ export function Footer() {
             что вы любите.
           </p>
           <a className="footer-back" href="#top">
-            Наверх ↑
+            Наверх <Icon name="up" size={15} />
           </a>
         </div>
         <div className="footer-bottom">
@@ -61,7 +61,7 @@ export function Footer() {
             <br />
             Компания вымышленная, цены условные.
           </p>
-          <Link href="/cabinet">Демонстрация кабинета ↗</Link>
+          <Link href="/cabinet">Демонстрация кабинета <Icon name="ne" size={15} /></Link>
           <span>Сделано с вниманием к деталям</span>
         </div>
       </div>
