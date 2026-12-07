@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "./icons";
+import ScrollStory from "./scroll-story";
 import Calculator from "./calculator";
 import {
   CLEANING_TYPES,
@@ -108,6 +109,7 @@ export default function Home({ mode }: { mode: AppMode }) {
           ))}
         </div>
       </section>
+      <ScrollStory />
 
       <section
         className="section container"
