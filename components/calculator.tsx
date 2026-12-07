@@ -87,7 +87,7 @@ export default function Calculator({
             <fieldset disabled={busy}>
               <legend className="sr-only">Параметры уборки</legend>
               <div className="control-heading">
-                <label htmlFor="area">
+                <label id="area-label" htmlFor="area">
                   <span className="control-number" aria-hidden="true">
                     01
                   </span>
@@ -111,7 +111,7 @@ export default function Calculator({
                 </div>
               </div>
               <input
-                aria-label="Площадь квартиры, ползунок"
+                aria-labelledby="area-label"
                 className="area-range"
                 type="range"
                 min={20}

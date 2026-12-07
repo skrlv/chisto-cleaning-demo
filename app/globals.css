@@ -2334,3 +2334,5 @@ body { font-family: Onest, Arial, sans-serif; }
 }
 
 .clean-cover-room > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+html:has(:focus-visible) { scroll-behavior: auto; }
