@@ -40,6 +40,7 @@ const questions = [
   ],
 ];
 export default function Home({ mode }: { mode: AppMode }) {
+  const [showArea, setShowArea] = useState(false);
   const [options, setOptions] = useState<CleaningOptions>({
     ...DEFAULT_OPTIONS,
   });
@@ -69,6 +70,7 @@ export default function Home({ mode }: { mode: AppMode }) {
               aria-valuetext={`${options.area} м²`}
               onChange={event => {
                 const area = Number(event.currentTarget.value);
+                setShowArea(true);
                 setOptions(prev => ({ ...prev, area }));
               }} />
             <div className="clean-reading clean-quote">
@@ -78,10 +80,23 @@ export default function Home({ mode }: { mode: AppMode }) {
           </div>
           <a className="button" href="#calculator">Рассчитать мою уборку <Icon name="arrow" size={20} /></a>
         </div>
-        <div className="clean-cover-room">
+        <div className="clean-cover-room" data-area-view={showArea}>
           <img className="clean-image" src={sitePath("/surface-900.webp")}
             srcSet={`${sitePath("/surface-500.webp")} 500w, ${sitePath("/surface-900.webp")} 900w, ${sitePath("/surface-1122.webp")} 1122w`}
             sizes="(max-width: 760px) 95vw, 49vw" alt="Уборка каменной столешницы мягкой салфеткой" width={1122} height={1402} fetchPriority="high" />
+          <div className="area-sheet" aria-hidden={!showArea}>
+            <div className="area-sheet-heading"><span>Площадь квартиры</span><strong>{options.area}<small> м²</small></strong></div>
+            <div className="area-grid" aria-hidden="true">
+              {Array.from({ length: 60 }, (_, index) => (
+                <i key={index} style={{ opacity: Math.max(0, Math.min(1, (options.area - index * 5) / 5)) }} />
+              ))}
+            </div>
+            <span className="area-legend">Одна клетка — 5 м²</span>
+          </div>
+          <div className="room-views" role="group" aria-label="Вид иллюстрации">
+            <button type="button" aria-pressed={!showArea} onClick={() => setShowArea(false)}>Фото</button>
+            <button type="button" aria-pressed={showArea} onClick={() => setShowArea(true)}>Площадь</button>
+          </div>
         </div>
         <div className="clean-rate-list" aria-label="Базовые тарифы демо-калькулятора">
           {CLEANING_TYPES.map((type) => (
