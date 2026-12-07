@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "./icons";
 import Calculator from "./calculator";
@@ -16,7 +15,6 @@ import {
 } from "@/lib/calculation";
 import type { AppMode } from "@/lib/submission";
 import { sitePath } from "@/lib/paths";
-import { useCleanMotion } from "./motion";
 
 const questions = [
   [
@@ -41,7 +39,6 @@ const questions = [
   ],
 ];
 export default function Home({ mode }: { mode: AppMode }) {
-  useCleanMotion();
   const [options, setOptions] = useState<CleaningOptions>({
     ...DEFAULT_OPTIONS,
   });
@@ -56,86 +53,32 @@ export default function Home({ mode }: { mode: AppMode }) {
   }
   return (
     <main id="main">
-      <section className="clean-hero container" aria-labelledby="hero-title">
-        <div className="clean-hero-copy">
-          <span className="eyebrow">
-            <span className="tiny-dot" /> Меньше хлопот. Больше вашего времени.
-          </span>
-          <h1 id="hero-title">
-            Чистый дом.
-            <br />
-            <span>Свободный день.</span>
-          </h1>
-          <p className="clean-description">
-            Освободите место для приятных планов.
-            <br className="desktop-break" /> А домашние хлопоты оставьте нам.
-          </p>
-          <a className="button hero-cta" href="#calculator">
-            Рассчитать мою уборку <Icon name="arrow" size={20} />
-          </a>
-          <p className="hero-caption">
-            Вы выбираете услуги. Сразу видите стоимость.
-          </p>
-          <div className="clean-route" aria-label="Как начать">
-            <span>
-              <b>01</b> Площадь
-            </span>
-            <i aria-hidden="true"><Icon name="arrow" size={24} /></i>
-            <span>
-              <b>02</b> Услуги
-            </span>
-            <i aria-hidden="true"><Icon name="arrow" size={24} /></i>
-            <span>
-              <b>03</b> Расчёт
-            </span>
-          </div>
+      <section className="clean-cover container" data-enter="" aria-labelledby="hero-title">
+        <div className="clean-cover-copy">
+          <h1 id="hero-title">Чистый дом.<br /><em>Свободный день.</em></h1>
+          <p>Уборка квартир от {LIMITS.minArea} до {LIMITS.maxArea} м². Выберите формат и посмотрите, что входит в стоимость.</p>
+          <a className="button" href="#calculator">Рассчитать мою уборку <Icon name="arrow" size={20} /></a>
         </div>
-        <figure className="clean-hero-figure">
-          <div className="clean-photo">
-            <Image
-              src={sitePath("/interior.jpg")}
-              alt="Светлая гостиная: чистые поверхности, солнечный свет и свободное пространство"
-              fill
-              priority
-              sizes="(max-width: 760px) 100vw, 50vw"
-              className="clean-image"
+        <div className="clean-cover-room">
+          <img className="clean-image"
+              src={sitePath("/living-room-920.webp")}
+              srcSet={`${sitePath("/living-room-540.webp")} 540w, ${sitePath("/living-room-920.webp")} 920w, ${sitePath("/living-room-1360.webp")} 1360w, ${sitePath("/living-room-1800.webp")} 1800w`}
+              sizes="(max-width: 760px) 100vw, 56vw"
+              alt="Светлая гостиная с паркетом, ковром и окнами в пол"
+              width={1800} height={1350} fetchPriority="high"
             />
-          </div>
-          <figcaption className="clean-photo-caption">
-            <span className="clean-spark">
-              <Icon name="spark" size={30} />
-            </span>
-            <span>
-              Больше пространства для жизни.
-              <small>Чистота начинается с простых решений.</small>
-            </span>
-          </figcaption>
-        </figure>
+        </div>
+        <div className="clean-rate-list" aria-label="Базовые тарифы демо-калькулятора">
+          {CLEANING_TYPES.map((type) => (
+            <button key={type} onClick={() => choose(type)} type="button">
+              <span>{TARIFFS[type].title}</span>
+              <strong>{rubles(TARIFFS[type].rate)} <small>/ м²</small></strong>
+              <Icon name="ne" size={17} />
+            </button>
+          ))}
+        </div>
       </section>
 
-      <div className="container principles">
-        <div>
-          <Icon name="list" />
-          <span>
-            <strong>Стоимость без загадок</strong>
-            <small>Все услуги включены в расчёт</small>
-          </span>
-        </div>
-        <div>
-          <Icon name="home" />
-          <span>
-            <strong>Ваш дом, ваши правила</strong>
-            <small>Вы выбираете объём уборки</small>
-          </span>
-        </div>
-        <div>
-          <Icon name="leaf" />
-          <span>
-            <strong>С вниманием к деталям</strong>
-            <small>Заранее согласуем пожелания</small>
-          </span>
-        </div>
-      </div>
       <section
         className="section container"
         id="services"
@@ -144,10 +87,7 @@ export default function Home({ mode }: { mode: AppMode }) {
         <div className="section-heading">
           <div>
             <span className="eyebrow">01 / Подберём подходящий формат</span>
-            <h2 id="services-title">
-              Для каждого дома<br />
-              <em>своя чистота.</em>
-            </h2>
+            <h2 id="services-title">Виды <em>уборки</em></h2>
           </div>
           <p>
             Освежить квартиру, навести основательный
@@ -250,9 +190,7 @@ export default function Home({ mode }: { mode: AppMode }) {
           <div>
             <span className="eyebrow">04 / Хорошо знать заранее</span>
             <h2>
-              Вопросы?
-              <br />
-              <em>Всё расскажем.</em>
+              Вопросы <em>об уборке</em>
             </h2>
             <p>
               Чуть больше о том,
