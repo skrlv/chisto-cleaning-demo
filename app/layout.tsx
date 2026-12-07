@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { sitePath } from "@/lib/paths";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -17,14 +16,12 @@ export default function RootLayout({
         <meta name="page-type" content="service" />
         <meta name="site-kind" content="other" />
         <link rel="stylesheet" href={sitePath("/fonts/onest/display.css")} />
-        <link rel="stylesheet" href={sitePath("/studio/scene.css")} />
       </head>
       <body id="top">
         <a className="skip-link" href="#main">
           Перейти к содержимому
         </a>
         {children}
-        <Script type="module" src={sitePath("/studio/scene.js")} strategy="afterInteractive" />
       </body>
     </html>
   );
