@@ -86,7 +86,7 @@ test("Pages: минимум, диапазоны и синхронизация п
   for (const [input, expected] of [["301", "300"], ["19", "20"], ["", "20"]]) {
     await area.fill(input); await area.blur(); await expect(area).toHaveValue(expected);
   }
-  const slider = page.getByRole("slider");
+  const slider = page.locator("#calculator").getByRole("slider");
   await slider.focus(); await slider.press("Home"); await slider.press("ArrowRight");
   await expect(area).toHaveValue("21");
   await page.getByLabel("Мытьё окон", { exact: true }).fill("100");
@@ -162,4 +162,18 @@ test("Pages: ссылки, картинка, клавиатура и скрин�
   await expect(page.getByText(/Можно присутствовать во время уборки/)).toBeVisible();
   await page.goto("cabinet/");
   await expect(page.getByRole("heading", { name: "Демонстрация кабинета", exact: true })).toBeVisible();
+});
+
+test("Обложка и калькулятор используют одну площадь и стоимость", async ({page}) => {
+  await open(page);
+  const cover = page.locator("#cover-area");
+  await cover.focus();
+  await cover.press("Home");
+  await cover.press("ArrowRight");
+  const area = page.getByRole("spinbutton", {name: /Площадь квартиры/});
+  await expect(area).toHaveValue("21");
+  await area.fill("140");
+  await area.blur();
+  await expect(cover).toHaveValue("140");
+  await expect(page.locator(".clean-quote strong")).toHaveText(await page.getByLabel("Итоговая стоимость").innerText());
 });

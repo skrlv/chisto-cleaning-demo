@@ -1,6 +1,7 @@
 import { sitePath } from "@/lib/paths";
 import type { Metadata } from "next";
 import "./globals.css";
+import "./editorial.css";
 export const metadata: Metadata = {
   title: "Чисто | Чистый дом, свободный день",
   description:

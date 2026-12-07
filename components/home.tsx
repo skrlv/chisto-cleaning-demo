@@ -10,6 +10,7 @@ import {
 } from "@/lib/tariffs";
 import {
   DEFAULT_OPTIONS,
+  calculate,
   rubles,
   type CleaningOptions,
 } from "@/lib/calculation";
@@ -42,6 +43,7 @@ export default function Home({ mode }: { mode: AppMode }) {
   const [options, setOptions] = useState<CleaningOptions>({
     ...DEFAULT_OPTIONS,
   });
+  const quote = calculate(options);
   function choose(type: CleaningType) {
     setOptions((prev) => ({ ...prev, type }));
     document.getElementById("calculator")?.scrollIntoView({
@@ -53,20 +55,33 @@ export default function Home({ mode }: { mode: AppMode }) {
   }
   return (
     <main id="main">
-      <section className="clean-cover container" data-enter="" aria-labelledby="hero-title">
+      <section className="clean-cover container" aria-labelledby="hero-title">
         <div className="clean-cover-copy">
+          <p className="clean-imprint">«Чисто» · Уборка квартир</p>
           <h1 id="hero-title">Чистый дом.<br /><em>Свободный день.</em></h1>
-          <p>Уборка квартир от {LIMITS.minArea} до {LIMITS.maxArea} м². Выберите формат и посмотрите, что входит в стоимость.</p>
+          <p>От поддерживающей уборки до первого дня после ремонта. Начните с площади квартиры.</p>
+          <div className="clean-estimator">
+            <div className="clean-reading">
+              <label htmlFor="cover-area">Площадь квартиры</label>
+              <span>{options.area} м²</span>
+            </div>
+            <input id="cover-area" type="range" min={LIMITS.minArea} max={LIMITS.maxArea} value={options.area}
+              aria-valuetext={`${options.area} м²`}
+              onChange={event => {
+                const area = Number(event.currentTarget.value);
+                setOptions(prev => ({ ...prev, area }));
+              }} />
+            <div className="clean-reading clean-quote">
+              <span>{TARIFFS[options.type].title}</span>
+              <strong>{rubles(quote.total)}</strong>
+            </div>
+          </div>
           <a className="button" href="#calculator">Рассчитать мою уборку <Icon name="arrow" size={20} /></a>
         </div>
         <div className="clean-cover-room">
-          <img className="clean-image"
-              src={sitePath("/living-room-920.webp")}
-              srcSet={`${sitePath("/living-room-540.webp")} 540w, ${sitePath("/living-room-920.webp")} 920w, ${sitePath("/living-room-1360.webp")} 1360w, ${sitePath("/living-room-1800.webp")} 1800w`}
-              sizes="(max-width: 760px) 100vw, 56vw"
-              alt="Светлая гостиная с паркетом, ковром и окнами в пол"
-              width={1800} height={1350} fetchPriority="high"
-            />
+          <img className="clean-image" src={sitePath("/surface-900.webp")}
+            srcSet={`${sitePath("/surface-500.webp")} 500w, ${sitePath("/surface-900.webp")} 900w, ${sitePath("/surface-1122.webp")} 1122w`}
+            sizes="(max-width: 760px) 95vw, 49vw" alt="Уборка каменной столешницы мягкой салфеткой" width={1122} height={1402} fetchPriority="high" />
         </div>
         <div className="clean-rate-list" aria-label="Базовые тарифы демо-калькулятора">
           {CLEANING_TYPES.map((type) => (

@@ -28,6 +28,9 @@ export default function Calculator({
   mode: AppMode;
 }) {
   const [areaDraft, setAreaDraft] = useState(String(options.area));
+  useEffect(() => {
+    setAreaDraft(String(options.area));
+  }, [options.area]);
   const [windowsDraft, setWindowsDraft] = useState(String(options.windows));
   const [busy, setBusy] = useState(false);
   const price = calculate(options);
