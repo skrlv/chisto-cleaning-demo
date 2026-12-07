@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { createElement, useState } from "react";
 import { Icon } from "./icons";
 import Calculator from "./calculator";
 import {
@@ -59,15 +59,13 @@ export default function Home({ mode }: { mode: AppMode }) {
           <p>Уборка квартир от {LIMITS.minArea} до {LIMITS.maxArea} м². Выберите формат и посмотрите, что входит в стоимость.</p>
           <a className="button" href="#calculator">Рассчитать мою уборку <Icon name="arrow" size={20} /></a>
         </div>
-        <div className="clean-cover-room">
-          <img className="clean-image"
-              src={sitePath("/living-room-920.webp")}
-              srcSet={`${sitePath("/living-room-540.webp")} 540w, ${sitePath("/living-room-920.webp")} 920w, ${sitePath("/living-room-1360.webp")} 1360w, ${sitePath("/living-room-1800.webp")} 1800w`}
-              sizes="(max-width: 760px) 100vw, 56vw"
-              alt="Светлая гостиная с паркетом, ковром и окнами в пол"
-              width={1800} height={1350} fetchPriority="high"
-            />
-        </div>
+        {createElement("portfolio-model", {"class": "model-stage scene-chisto", "data-title": "Светлая гостиная", "data-film": "orbit.mp4", "data-embed": "581238dc5fda4dc990571cdc02827783"}, <>
+          <a className="model-launch" href="https://sketchfab.com/3d-models/cozy-living-room-baked-581238dc5fda4dc990571cdc02827783" aria-label="Осмотреть гостиную в интерактивном просмотре">
+            <span className="model-visual"><img className="model-poster clean-image" src={sitePath("/studio/poster.webp")} alt="Светлая гостиная" width="960" height="640" fetchPriority="high" /></span>
+            <span className="model-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m12 2.8 8.4 4.8v8.8L12 21.2l-8.4-4.8V7.6L12 2.8Zm0 9.3 8.2-4.5M12 12.1 3.8 7.6m8.2 4.5v8.7"/></svg> Осмотреть гостиную<span className="model-dimension" aria-hidden="true">3D</span></span>
+          </a>
+          <div className="model-caption"><span>Гостиная · Интерьер в 3D</span><span className="model-credit"><a href="https://sketchfab.com/ida61xq" target="_blank" rel="noopener noreferrer">ChristyHsu</a><span aria-hidden="true">·</span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div>
+        </>)}
         <div className="clean-rate-list" aria-label="Базовые тарифы демо-калькулятора">
           {CLEANING_TYPES.map((type) => (
             <button key={type} onClick={() => choose(type)} type="button">
